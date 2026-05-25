@@ -1,0 +1,1105 @@
+{
+  "total": 83,
+  "universities": [
+    {
+      "index": 0,
+      "geom_type": "Point",
+      "name": "浙江科技大学（小和山校区）",
+      "osm_id": 1705322381,
+      "osm_type": "nodes",
+      "lat": 30.2212618,
+      "lng": 120.0229006,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 1,
+      "geom_type": "Point",
+      "name": "浙江工业大学",
+      "osm_id": 316550395,
+      "osm_type": "nodes",
+      "lat": 30.2931534,
+      "lng": 120.1620458,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 2,
+      "geom_type": "Point",
+      "name": "浙江师范大学萧山校区(西北门)",
+      "osm_id": 13534012292,
+      "osm_type": "nodes",
+      "lat": 30.2572138,
+      "lng": 120.3120449,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 3,
+      "geom_type": "Point",
+      "name": "建筑工程学院",
+      "osm_id": 9848072627,
+      "osm_type": "nodes",
+      "lat": 30.3042094,
+      "lng": 120.0790162,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 6,
+      "geom_type": "Point",
+      "name": "浙江大学工程师学院",
+      "osm_id": 5290986738,
+      "osm_type": "nodes",
+      "lat": 30.333523,
+      "lng": 120.1517443,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 7,
+      "geom_type": "Point",
+      "name": "浙江中医药大学（滨文南校区）",
+      "osm_id": 13335437028,
+      "osm_type": "nodes",
+      "lat": 30.1736018,
+      "lng": 120.1539488,
+      "district": {
+        "name_en": "Xiaoshan",
+        "name_zh": "萧山区"
+      }
+    },
+    {
+      "index": 8,
+      "geom_type": "Polygon",
+      "name": "浙江金融职业学院",
+      "osm_id": 186485174,
+      "osm_type": "ways_poly",
+      "lat": 30.32334937,
+      "lng": 120.37775121999998,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 9,
+      "geom_type": "Polygon",
+      "name": "杭州电子科技大学下沙东校区",
+      "osm_id": 514964838,
+      "osm_type": "ways_poly",
+      "lat": 30.303240000000002,
+      "lng": 120.37421030000002,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 10,
+      "geom_type": "Polygon",
+      "name": "上海交通大学科技合作基地",
+      "osm_id": 1149786598,
+      "osm_type": "ways_poly",
+      "lat": 30.178282357142855,
+      "lng": 120.53276570000001,
+      "district": {
+        "name_en": "Xiaoshan",
+        "name_zh": "萧山区"
+      }
+    },
+    {
+      "index": 11,
+      "geom_type": "Polygon",
+      "name": "浙江大学紫金港校区",
+      "osm_id": 288874844,
+      "osm_type": "ways_poly",
+      "lat": 30.30374787125,
+      "lng": 120.07652346999996,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 12,
+      "geom_type": "Polygon",
+      "name": "浙江工业大学之江学院",
+      "osm_id": 589558008,
+      "osm_type": "ways_poly",
+      "lat": 30.169716141935485,
+      "lng": 120.07505192903223,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 13,
+      "geom_type": "Polygon",
+      "name": "浙江同济科技职业学院",
+      "osm_id": 486375237,
+      "osm_type": "ways_poly",
+      "lat": 30.245774558333327,
+      "lng": 120.30439945,
+      "district": {
+        "name_en": "Xiaoshan",
+        "name_zh": "萧山区"
+      }
+    },
+    {
+      "index": 14,
+      "geom_type": "Polygon",
+      "name": "西安电子科技大学杭州研究院",
+      "osm_id": 1018510677,
+      "osm_type": "ways_poly",
+      "lat": 30.2559888,
+      "lng": 120.29554199285715,
+      "district": {
+        "name_en": "Xiaoshan",
+        "name_zh": "萧山区"
+      }
+    },
+    {
+      "index": 15,
+      "geom_type": "Polygon",
+      "name": "西湖大学（云栖校区）",
+      "osm_id": 603309133,
+      "osm_type": "ways_poly",
+      "lat": 30.1369771,
+      "lng": 120.07502888181821,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 16,
+      "geom_type": "Polygon",
+      "name": "浙江工商大学人民武装学院",
+      "osm_id": 637061359,
+      "osm_type": "ways_poly",
+      "lat": 30.246611063333333,
+      "lng": 120.08063573666668,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 17,
+      "geom_type": "Polygon",
+      "name": "浙江科技大学",
+      "osm_id": 1368370710,
+      "osm_type": "ways_poly",
+      "lat": 30.222514620000002,
+      "lng": 120.0183850888889,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 19,
+      "geom_type": "Polygon",
+      "name": "浙江工商大学(教工路校区)",
+      "osm_id": 346588637,
+      "osm_type": "ways_poly",
+      "lat": 30.287311853571428,
+      "lng": 120.13066681428576,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 20,
+      "geom_type": "Polygon",
+      "name": "浙江老年大学",
+      "osm_id": 526837440,
+      "osm_type": "ways_poly",
+      "lat": 30.266681570588243,
+      "lng": 120.13501204705882,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 21,
+      "geom_type": "Polygon",
+      "name": "杭州老年干部大学",
+      "osm_id": 551115833,
+      "osm_type": "ways_poly",
+      "lat": 30.252129385714287,
+      "lng": 120.17200418571429,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 22,
+      "geom_type": "Polygon",
+      "name": "浙江理工大学临平校区",
+      "osm_id": 1188879246,
+      "osm_type": "ways_poly",
+      "lat": 30.483000410526312,
+      "lng": 120.2844069631579,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 23,
+      "geom_type": "Polygon",
+      "name": "国家法官学院浙江分院",
+      "osm_id": 1219462168,
+      "osm_type": "ways_poly",
+      "lat": 30.2648891,
+      "lng": 120.09261142500002,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 24,
+      "geom_type": "Polygon",
+      "name": "杭州职业技术学院",
+      "osm_id": 186485173,
+      "osm_type": "ways_poly",
+      "lat": 30.323098182352936,
+      "lng": 120.34750982941176,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 25,
+      "geom_type": "Polygon",
+      "name": "浙江师范大学(萧山校区)",
+      "osm_id": 486375236,
+      "osm_type": "ways_poly",
+      "lat": 30.254735084210523,
+      "lng": 120.31285335789475,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 26,
+      "geom_type": "Polygon",
+      "name": "国科大杭州高等研究院(云艺园区)",
+      "osm_id": 1086134278,
+      "osm_type": "ways_poly",
+      "lat": 30.13679402352942,
+      "lng": 120.06901084117648,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 27,
+      "geom_type": "Polygon",
+      "name": "国科大之江院区",
+      "osm_id": 1167480979,
+      "osm_type": "ways_poly",
+      "lat": 30.1146175,
+      "lng": 120.07209803999999,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 28,
+      "geom_type": "Polygon",
+      "name": "浙江第二人民警察学校国关杭州校区",
+      "osm_id": 331503474,
+      "osm_type": "ways_poly",
+      "lat": 30.318589729999996,
+      "lng": 120.14903414,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 29,
+      "geom_type": "Polygon",
+      "name": "杭州医学院(临安校区)",
+      "osm_id": 491518043,
+      "osm_type": "ways_poly",
+      "lat": 30.21318467619048,
+      "lng": 119.7312502809524,
+      "district": {
+        "name_en": "Lin'an",
+        "name_zh": "临安市"
+      }
+    },
+    {
+      "index": 30,
+      "geom_type": "Polygon",
+      "name": "富阳区老年大学",
+      "osm_id": 1215599666,
+      "osm_type": "ways_poly",
+      "lat": 30.051874683333327,
+      "lng": 119.9451732,
+      "district": {
+        "name_en": "Fuyang",
+        "name_zh": "富阳市"
+      }
+    },
+    {
+      "index": 31,
+      "geom_type": "Polygon",
+      "name": "浙江树人大学北校区",
+      "osm_id": 331503477,
+      "osm_type": "ways_poly",
+      "lat": 30.322592450000002,
+      "lng": 120.15380777857142,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 32,
+      "geom_type": "Polygon",
+      "name": "浙江树人大学南校区",
+      "osm_id": 331503475,
+      "osm_type": "ways_poly",
+      "lat": 30.319772216666667,
+      "lng": 120.15234280416666,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 33,
+      "geom_type": "Polygon",
+      "name": "浙江中医药大学滨江学院(富春校区)",
+      "osm_id": 672152372,
+      "osm_type": "ways_poly",
+      "lat": 30.08559221818182,
+      "lng": 119.8850273,
+      "district": {
+        "name_en": "Fuyang",
+        "name_zh": "富阳市"
+      }
+    },
+    {
+      "index": 36,
+      "geom_type": "Polygon",
+      "name": "中国美术学院公共艺术研究院(培训分院)",
+      "osm_id": 1086861405,
+      "osm_type": "ways_poly",
+      "lat": 30.133754,
+      "lng": 120.08919018333332,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 37,
+      "geom_type": "Polygon",
+      "name": "浙江广播电视大学(教工路校区)",
+      "osm_id": 632056415,
+      "osm_type": "ways_poly",
+      "lat": 30.27763954166667,
+      "lng": 120.13287513333331,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 38,
+      "geom_type": "Polygon",
+      "name": "浙江大学华家池校区",
+      "osm_id": 331677437,
+      "osm_type": "ways_poly",
+      "lat": 30.271149898148156,
+      "lng": 120.19173252222224,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 39,
+      "geom_type": "Polygon",
+      "name": "浙江中医药大学(滨文校区)",
+      "osm_id": 392431292,
+      "osm_type": "ways_poly",
+      "lat": 30.177561942857135,
+      "lng": 120.14435530714286,
+      "district": {
+        "name_en": "Xiaoshan",
+        "name_zh": "萧山区"
+      }
+    },
+    {
+      "index": 40,
+      "geom_type": "Polygon",
+      "name": "浙江工业大学（朝晖校区）",
+      "osm_id": 344311838,
+      "osm_type": "ways_poly",
+      "lat": 30.296787749333337,
+      "lng": 120.16140000800003,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 41,
+      "geom_type": "Polygon",
+      "name": "杭州电子科技大学信息工程学院(东岳校区)",
+      "osm_id": 637061353,
+      "osm_type": "ways_poly",
+      "lat": 30.250687107142863,
+      "lng": 120.0804521142857,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 42,
+      "geom_type": "Polygon",
+      "name": "浙江工业大学（假山校区）",
+      "osm_id": 1446291875,
+      "osm_type": "ways_poly",
+      "lat": 30.2972490625,
+      "lng": 120.15220344999999,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 43,
+      "geom_type": "Polygon",
+      "name": "杭州电子科技大学继续教育学院金湾学生公寓",
+      "osm_id": 1169786166,
+      "osm_type": "ways_poly",
+      "lat": 30.327085099999998,
+      "lng": 120.32187758,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 44,
+      "geom_type": "Polygon",
+      "name": "杭州电子科技大学文一校区",
+      "osm_id": 346589973,
+      "osm_type": "ways_poly",
+      "lat": 30.2897628875,
+      "lng": 120.13546653750001,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 45,
+      "geom_type": "Polygon",
+      "name": "浙江财经大学文华校区",
+      "osm_id": 414438722,
+      "osm_type": "ways_poly",
+      "lat": 30.2881936875,
+      "lng": 120.10701215,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 46,
+      "geom_type": "Polygon",
+      "name": "浙江大学玉泉校区",
+      "osm_id": 28907128,
+      "osm_type": "ways_poly",
+      "lat": 30.26552217169812,
+      "lng": 120.11537159716973,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 47,
+      "geom_type": "Polygon",
+      "name": "警官职业学院校区",
+      "osm_id": 1219462139,
+      "osm_type": "ways_poly",
+      "lat": 30.259871529999998,
+      "lng": 120.06960899999999,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 50,
+      "geom_type": "Polygon",
+      "name": "浙江理工大学临平海旺教学点",
+      "osm_id": 1185339120,
+      "osm_type": "ways_poly",
+      "lat": 30.434109499999998,
+      "lng": 120.29021118,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 51,
+      "geom_type": "Polygon",
+      "name": "浙江大学茶学实验基地",
+      "osm_id": 1231737799,
+      "osm_type": "ways_poly",
+      "lat": 30.39080328181818,
+      "lng": 119.8706819818182,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 53,
+      "geom_type": "Polygon",
+      "name": "浙江大学青山湖能源研究基地",
+      "osm_id": 1097432607,
+      "osm_type": "ways_poly",
+      "lat": 30.284186255555557,
+      "lng": 119.81444739999999,
+      "district": {
+        "name_en": "Lin'an",
+        "name_zh": "临安市"
+      }
+    },
+    {
+      "index": 56,
+      "geom_type": "Polygon",
+      "name": "杭州电子科技大学信息工程学院(青山湖校区)",
+      "osm_id": 491518044,
+      "osm_type": "ways_poly",
+      "lat": 30.294757305000008,
+      "lng": 119.82014574000002,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 57,
+      "geom_type": "Polygon",
+      "name": "浙江公路技师学院(青山湖校区)",
+      "osm_id": 1108461667,
+      "osm_type": "ways_poly",
+      "lat": 30.297615564705886,
+      "lng": 119.82431288823527,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 62,
+      "geom_type": "Polygon",
+      "name": "浙江经贸职业技术学院",
+      "osm_id": 186485182,
+      "osm_type": "ways_poly",
+      "lat": 30.317825884615385,
+      "lng": 120.37699390384616,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 63,
+      "geom_type": "Polygon",
+      "name": "浙江警官职业学院",
+      "osm_id": 186485186,
+      "osm_type": "ways_poly",
+      "lat": 30.315826084615388,
+      "lng": 120.35515816923076,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 66,
+      "geom_type": "Polygon",
+      "name": "浙江电大萧山学院",
+      "osm_id": 582545721,
+      "osm_type": "ways_poly",
+      "lat": 30.1444877617647,
+      "lng": 120.27770892500001,
+      "district": {
+        "name_en": "Xiaoshan",
+        "name_zh": "萧山区"
+      }
+    },
+    {
+      "index": 67,
+      "geom_type": "Polygon",
+      "name": "浙江大学城市学院北校区",
+      "osm_id": 331503479,
+      "osm_type": "ways_poly",
+      "lat": 30.330807904545452,
+      "lng": 120.15127279090908,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 68,
+      "geom_type": "Polygon",
+      "name": "浙江省电力职工大学",
+      "osm_id": 539766081,
+      "osm_type": "ways_poly",
+      "lat": 30.320238321428576,
+      "lng": 120.14440142857143,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 69,
+      "geom_type": "Polygon",
+      "name": "杭州医学院(滨江校区)",
+      "osm_id": 392431298,
+      "osm_type": "ways_poly",
+      "lat": 30.174121739999997,
+      "lng": 120.15662643,
+      "district": {
+        "name_en": "Xiaoshan",
+        "name_zh": "萧山区"
+      }
+    },
+    {
+      "index": 70,
+      "geom_type": "Polygon",
+      "name": "国科大杭州高等研究院谷鼎园区",
+      "osm_id": 1086184083,
+      "osm_type": "ways_poly",
+      "lat": 30.134488233333332,
+      "lng": 120.06644437499999,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 71,
+      "geom_type": "Polygon",
+      "name": "浙江大学之江校区",
+      "osm_id": 506752910,
+      "osm_type": "ways_poly",
+      "lat": 30.19426272,
+      "lng": 120.11962624499999,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 72,
+      "geom_type": "Polygon",
+      "name": "杭州师范大学（仓前校区）",
+      "osm_id": 643551886,
+      "osm_type": "ways_poly",
+      "lat": 30.29569659130436,
+      "lng": 120.0079993014493,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 73,
+      "geom_type": "Polygon",
+      "name": "中国美术学院（良渚校区）",
+      "osm_id": 587662685,
+      "osm_type": "ways_poly",
+      "lat": 30.359001887096774,
+      "lng": 120.03100225483871,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 74,
+      "geom_type": "Polygon",
+      "name": "浙江音乐学院",
+      "osm_id": 582207238,
+      "osm_type": "ways_poly",
+      "lat": 30.156348882666663,
+      "lng": 120.05153633733333,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 75,
+      "geom_type": "Polygon",
+      "name": "浙江农林大学(衣锦校区)",
+      "osm_id": 491512547,
+      "osm_type": "ways_poly",
+      "lat": 30.240636156,
+      "lng": 119.72343270799998,
+      "district": {
+        "name_en": "Lin'an",
+        "name_zh": "临安市"
+      }
+    },
+    {
+      "index": 76,
+      "geom_type": "Polygon",
+      "name": "浙江农林大学·联建学生公寓",
+      "osm_id": 491512548,
+      "osm_type": "ways_poly",
+      "lat": 30.241245133333337,
+      "lng": 119.72648086666668,
+      "district": {
+        "name_en": "Lin'an",
+        "name_zh": "临安市"
+      }
+    },
+    {
+      "index": 78,
+      "geom_type": "Polygon",
+      "name": "浙江农林大学(东湖校区)",
+      "osm_id": 431603403,
+      "osm_type": "ways_poly",
+      "lat": 30.260177351136353,
+      "lng": 119.72268529772727,
+      "district": {
+        "name_en": "Lin'an",
+        "name_zh": "临安市"
+      }
+    },
+    {
+      "index": 79,
+      "geom_type": "Polygon",
+      "name": "杭州市北京航空航天大学国际创新研究院",
+      "osm_id": 1061641316,
+      "osm_type": "ways_poly",
+      "lat": 30.363245950000007,
+      "lng": 119.97239260833334,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 80,
+      "geom_type": "Polygon",
+      "name": "西湖大学（云谷校区）",
+      "osm_id": 587362728,
+      "osm_type": "ways_poly",
+      "lat": 30.33532246046511,
+      "lng": 120.03199018139532,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 81,
+      "geom_type": "Polygon",
+      "name": "杭州师范大学美术学院",
+      "osm_id": 7895221,
+      "osm_type": "relations",
+      "lat": 30.23053998,
+      "lng": 120.15211186666669,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 83,
+      "geom_type": "MultiPolygon",
+      "name": "浙江经济职业技术学院",
+      "osm_id": 9347233,
+      "osm_type": "relations",
+      "lat": 30.31064484,
+      "lng": 120.37434089000001,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 84,
+      "geom_type": "Polygon",
+      "name": "浙江财经学院下沙校区",
+      "osm_id": 3194808,
+      "osm_type": "relations",
+      "lat": 30.32365795,
+      "lng": 120.38946250833334,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 85,
+      "geom_type": "MultiPolygon",
+      "name": "中国计量大学",
+      "osm_id": 9347260,
+      "osm_type": "relations",
+      "lat": 30.323157265217393,
+      "lng": 120.35848637391307,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 86,
+      "geom_type": "MultiPolygon",
+      "name": "浙江传媒学院(下沙校区)",
+      "osm_id": 9347199,
+      "osm_type": "relations",
+      "lat": 30.323011068181817,
+      "lng": 120.33692254545457,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 87,
+      "geom_type": "MultiPolygon",
+      "name": "浙江大学(西溪校区)",
+      "osm_id": 9346819,
+      "osm_type": "relations",
+      "lat": 30.28131768571429,
+      "lng": 120.13249955714286,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 88,
+      "geom_type": "MultiPolygon",
+      "name": "中国美术学院(象山中心校区)",
+      "osm_id": 19218486,
+      "osm_type": "relations",
+      "lat": 30.159904366666666,
+      "lng": 120.06457005,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 89,
+      "geom_type": "MultiPolygon",
+      "name": "杭州师范大学(下沙校区)",
+      "osm_id": 9347257,
+      "osm_type": "relations",
+      "lat": 30.31498313928571,
+      "lng": 120.38827998571423,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 90,
+      "geom_type": "MultiPolygon",
+      "name": "浙江理工大学(下沙校区)",
+      "osm_id": 9347234,
+      "osm_type": "relations",
+      "lat": 30.315202177272717,
+      "lng": 120.34698560909092,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 91,
+      "geom_type": "MultiPolygon",
+      "name": "中国计量大学现代科技学院",
+      "osm_id": 9347258,
+      "osm_type": "relations",
+      "lat": 30.319841410000002,
+      "lng": 120.36774786000001,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 92,
+      "geom_type": "Polygon",
+      "name": "中国美术学院",
+      "osm_id": 6623186,
+      "osm_type": "relations",
+      "lat": 30.245611726666667,
+      "lng": 120.15585894,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 93,
+      "geom_type": "Polygon",
+      "name": "浙江工业大学(屏峰校区)",
+      "osm_id": 13555568,
+      "osm_type": "relations",
+      "lat": 30.23025882702701,
+      "lng": 120.03573863175677,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 94,
+      "geom_type": "MultiPolygon",
+      "name": "杭州电子科技大学(下沙校区)",
+      "osm_id": 9347156,
+      "osm_type": "relations",
+      "lat": 30.319714420833336,
+      "lng": 120.33798921666664,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 95,
+      "geom_type": "MultiPolygon",
+      "name": "浙江水利水电学院",
+      "osm_id": 9347259,
+      "osm_type": "relations",
+      "lat": 30.315782179166664,
+      "lng": 120.36907944583334,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 96,
+      "geom_type": "Polygon",
+      "name": "浙江商业职业技术学院",
+      "osm_id": 19774541,
+      "osm_type": "relations",
+      "lat": 30.296665737500003,
+      "lng": 120.15157711249998,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 97,
+      "geom_type": "MultiPolygon",
+      "name": "浙江工商大学(下沙校区)",
+      "osm_id": 9347232,
+      "osm_type": "relations",
+      "lat": 30.314790474999995,
+      "lng": 120.37544474166667,
+      "district": {
+        "name_en": "Yuhang",
+        "name_zh": "余杭区"
+      }
+    },
+    {
+      "index": 98,
+      "geom_type": "Polygon",
+      "name": "浙江大学城市学院南校区",
+      "osm_id": 17405555,
+      "osm_type": "relations",
+      "lat": 30.325420177777783,
+      "lng": 120.15042445555557,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 99,
+      "geom_type": "Polygon",
+      "name": "杭州金融研修学院(屏峰校区)",
+      "osm_id": 15926456,
+      "osm_type": "relations",
+      "lat": 30.222101178260868,
+      "lng": 120.04634994782606,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    },
+    {
+      "index": 100,
+      "geom_type": "Polygon",
+      "name": "西湖大学",
+      "osm_id": 14457315,
+      "osm_type": "relations",
+      "lat": 30.1320462,
+      "lng": 120.07496762000001,
+      "district": {
+        "name_en": "Hangzhou",
+        "name_zh": "NA"
+      }
+    }
+  ],
+  "filtered_out_count": 18,
+  "filtered_out": [
+    "浙江越秀外国语学院",
+    "柯岩成校",
+    "绍兴理工学院",
+    "浙江树人大学杨汛桥校区",
+    "浙江开放大学柯桥学院",
+    "浙江越秀外国语学院",
+    "浙江工业大学（莫干山校区）",
+    "浙江财经大学东方学院（浙江财经大学长安校区）",
+    "浙江传媒学院(桐乡校区)",
+    "浙江机电职业技术学院长安校区（西校区）",
+    "湖塘成校",
+    "绍兴市老年大学",
+    "绍兴开放大学",
+    "绍兴大学（南山校区）",
+    "绍兴大学（河西校区）",
+    "绍兴大学（河西校区）",
+    "浙江越秀外国语学院（镜湖校区）",
+    "浙江工业大学之江学院(柯桥校区)"
+  ]
+}

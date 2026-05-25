@@ -1,0 +1,1161 @@
+/* ==========================================================================
+   CSS SYSTEM - HANGZHOU ACADEMIC WEB GIS
+   ========================================================================== */
+
+/* 1. VARIABEL & TEMA
+   ========================================================================== */
+:root {
+    /* TRANSISI THEME */
+    --theme-transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    
+    /* DEFAULT LIGHT THEME */
+    --bg-primary: #f8fafc;
+    --bg-panel: rgba(255, 255, 255, 0.85);
+    --bg-hover: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: rgba(226, 232, 240, 0.8);
+    --border-hover: rgba(148, 163, 184, 0.6);
+    --accent-color: #0f2b5c; /* Biru Akademik */
+    --accent-hover: #1e40af;
+    --accent-bg-light: rgba(15, 43, 92, 0.08);
+    --shadow-color: rgba(15, 23, 42, 0.08);
+    --card-glow: rgba(15, 43, 92, 0.12);
+    --featured-color: #eab308; /* Emas untuk Unggulan */
+    --featured-glow: rgba(234, 179, 8, 0.3);
+}
+
+.dark-theme {
+    /* DARK THEME OVERRIDES */
+    --bg-primary: #070a13;
+    --bg-panel: rgba(13, 20, 35, 0.82);
+    --bg-hover: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: rgba(51, 65, 85, 0.5);
+    --border-hover: rgba(100, 116, 139, 0.7);
+    --accent-color: #3b82f6; /* Biru Siber/Akademik Modern */
+    --accent-hover: #60a5fa;
+    --accent-bg-light: rgba(59, 130, 246, 0.15);
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --card-glow: rgba(59, 130, 246, 0.22);
+    --featured-color: #f59e0b;
+    --featured-glow: rgba(245, 158, 11, 0.4);
+}
+
+/* 2. RESET & GLOBAL STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: var(--theme-transition);
+}
+
+/* 3. LOADING ANIMATION SCREEN
+   ========================================================================== */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loading-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.loading-spinner {
+    width: 80px;
+    height: 80px;
+    border: 5px solid var(--border-color);
+    border-top: 5px solid var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 25px;
+}
+
+.loading-logo {
+    position: absolute;
+    font-size: 2.2rem;
+    color: var(--accent-color);
+    margin-top: 20px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.loading-container h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.loading-container p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(0.9); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* 4. MAP ELEMENT STYLES
+   ========================================================================== */
+#map {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* Kustomisasi Basemap Leaflet & Control default */
+.leaflet-bar {
+    border: none !important;
+    box-shadow: 0 4px 12px var(--shadow-color) !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+}
+
+.leaflet-bar a {
+    background-color: var(--bg-panel) !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    transition: var(--theme-transition);
+    backdrop-filter: blur(8px);
+}
+
+.leaflet-bar a:hover {
+    background-color: var(--bg-hover) !important;
+    color: var(--accent-color) !important;
+}
+
+.leaflet-control-zoom {
+    margin-left: 20px !important;
+    margin-top: 80px !important; /* memberi ruang agar di bawah header-panel */
+}
+
+.leaflet-control-scale {
+    margin-left: 20px !important;
+    margin-bottom: 95px !important; /* memberi ruang agar di atas identity-panel */
+}
+
+.leaflet-control-scale-line {
+    background: var(--bg-panel) !important;
+    border: 1px solid var(--text-secondary) !important;
+    border-top: none !important;
+    color: var(--text-primary) !important;
+    font-size: 10px !important;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    border-radius: 0 0 4px 4px;
+}
+
+/* 5. FLOATING UI PANEL LAYOUT (Glassmorphism)
+   ========================================================================== */
+.floating-panel {
+    position: absolute;
+    z-index: 1000;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: 0 8px 30px var(--shadow-color), 0 0 1px var(--card-glow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: var(--theme-transition), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.floating-panel:hover {
+    box-shadow: 0 12px 35px var(--shadow-color), 0 0 5px var(--card-glow);
+}
+
+/* A. BRANDING HEADER (Kiri Atas) */
+.branding-panel {
+    top: 20px;
+    left: 20px;
+    width: 380px;
+    padding: 14px 18px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-wrapper {
+    width: 42px;
+    height: 42px;
+    background-color: var(--accent-color);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 10px var(--card-glow);
+}
+
+.map-globe-icon {
+    animation: spin 30s linear infinite;
+}
+
+.title-wrapper {
+    flex-grow: 1;
+    margin-left: 14px;
+}
+
+.title-wrapper h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.title-wrapper .subtitle {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.theme-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    background-color: var(--bg-hover);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: rotate(15deg);
+}
+
+/* B. SEARCH & FILTER PANEL (Kiri Tengah) */
+.search-filter-panel {
+    top: 105px;
+    left: 20px;
+    width: 380px;
+    padding: 18px;
+}
+
+.panel-section {
+    width: 100%;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-hover);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2px 12px;
+    transition: all 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: var(--accent-color);
+    background-color: var(--bg-primary);
+    box-shadow: 0 0 0 3px var(--accent-bg-light);
+}
+
+.search-icon {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-right: 8px;
+}
+
+.search-box input {
+    width: 100%;
+    height: 38px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.clear-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+    font-size: 0.95rem;
+}
+
+.clear-btn:hover {
+    color: var(--text-primary);
+}
+
+/* Autocomplete Container */
+.autocomplete-list {
+    position: absolute;
+    width: calc(100% - 36px);
+    max-height: 220px;
+    overflow-y: auto;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-top: 5px;
+    box-shadow: 0 10px 25px var(--shadow-color);
+    z-index: 1010;
+    backdrop-filter: blur(12px);
+}
+
+.autocomplete-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.2s ease;
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-item:hover {
+    background-color: var(--accent-bg-light);
+    color: var(--accent-color);
+}
+
+.autocomplete-item .match-label {
+    font-weight: 600;
+}
+
+.autocomplete-item .match-type {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    background-color: var(--bg-hover);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Filter Section */
+.filter-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 16px 0;
+}
+
+.filters-section h3.section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-group {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filter-group label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-wrapper select {
+    width: 100%;
+    height: 38px;
+    padding: 0 14px;
+    padding-right: 32px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: all 0.3s ease;
+}
+
+.select-wrapper select:focus {
+    border-color: var(--accent-color);
+    background-color: var(--bg-primary);
+}
+
+.select-arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+/* Switch & Checkbox styling */
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    margin-bottom: 18px;
+    cursor: pointer;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 20px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--border-hover);
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--accent-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(18px);
+}
+
+.checkbox-label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    user-select: none;
+}
+
+.reset-btn {
+    width: 100%;
+    height: 38px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+    background-color: var(--accent-bg-light);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* C. STATISTIK PANEL (Kanan Atas) */
+.stats-panel {
+    top: 20px;
+    right: 20px;
+    width: 320px;
+    padding: 16px 18px;
+}
+
+.stats-panel .panel-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: var(--bg-hover);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateX(-4px);
+    border-color: var(--accent-color);
+}
+
+.stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+}
+
+.total-icon {
+    background-color: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+}
+
+.negeri-icon {
+    background-color: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+}
+
+.swasta-icon {
+    background-color: rgba(139, 92, 246, 0.12);
+    color: #8b5cf6;
+}
+
+.stat-info {
+    margin-left: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* D. FLOATING MAP CONTROLS (Kanan Tengah) */
+.custom-map-controls {
+    position: absolute;
+    right: 20px;
+    top: 260px; /* di bawah stats-panel */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1000;
+}
+
+.map-control-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-panel);
+    color: var(--text-primary);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px var(--shadow-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.95rem;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.map-control-btn:hover {
+    background-color: var(--bg-hover);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: scale(1.06);
+}
+
+/* E. LEGENDA PANEL (Kanan Bawah) */
+.legend-panel {
+    bottom: 20px;
+    right: 20px;
+    width: 320px;
+    overflow: hidden;
+    max-height: 380px;
+    transition: max-height 0.4s ease, var(--theme-transition);
+}
+
+.legend-panel.collapsed {
+    max-height: 48px;
+}
+
+.legend-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.legend-header h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-header .toggle-icon {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    transition: transform 0.4s ease;
+}
+
+.legend-panel:not(.collapsed) .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.legend-content {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.legend-symbol {
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.symbol-marker {
+    width: 14px;
+    height: 14px;
+    background-color: #3b82f6;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.6);
+}
+
+.symbol-featured {
+    width: 14px;
+    height: 14px;
+    background-color: #3b82f6;
+    border: 2.5px solid #eab308;
+    box-shadow: 0 0 6px var(--featured-glow);
+}
+
+.symbol-boundary {
+    width: 22px;
+    height: 12px;
+    border-radius: 2px;
+    background-color: rgba(148, 163, 184, 0.15);
+    border: 1.5px solid #0f172a;
+}
+
+.dark-theme .symbol-boundary {
+    border: 1.5px solid #f8fafc;
+}
+
+.legend-text {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.legend-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 4px 0;
+}
+
+.legend-meta {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+/* F. IDENTITAS & BRANDING BAKRIE (Kiri Bawah) */
+.identity-panel {
+    bottom: 20px;
+    left: 20px;
+    width: 380px;
+    padding: 12px 14px;
+}
+
+.bakrie-branding {
+    display: flex;
+    align-items: center;
+}
+
+.bakrie-logo-svg {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.bakrie-text {
+    margin-left: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.bakrie-text .org-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.bakrie-text .course-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.bakrie-text .author-credits {
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+}
+
+/* G. LIVE COORDINATES TRACKER (Kiri Bawah, di atas Footer) */
+.coordinates-tracker {
+    position: absolute;
+    left: 20px;
+    bottom: 95px; /* pas di atas footer/identity */
+    z-index: 1000;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: monospace;
+    color: var(--text-primary);
+    box-shadow: 0 4px 10px var(--shadow-color);
+    backdrop-filter: blur(8px);
+    transition: var(--theme-transition);
+}
+
+/* ==========================================================================
+   6. PREMIUM POPUP CUSTOMIZATION (Kustomisasi Popup Leaflet)
+   ========================================================================== */
+.leaflet-popup-content-wrapper {
+    background-color: var(--bg-panel) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 25px var(--shadow-color) !important;
+    backdrop-filter: blur(12px) !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.leaflet-popup-tip {
+    background-color: var(--bg-panel) !important;
+    border-left: 1px solid var(--border-color) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    backdrop-filter: blur(12px) !important;
+    box-shadow: none !important;
+}
+
+.leaflet-popup-content {
+    margin: 0 !important;
+    width: 280px !important;
+}
+
+/* Struktur Konten Popup */
+.popup-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.popup-header {
+    background-color: var(--accent-bg-light);
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.popup-header.featured-header {
+    background-color: rgba(234, 179, 8, 0.08);
+    border-bottom: 1px solid rgba(234, 179, 8, 0.2);
+}
+
+.popup-header h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.popup-header .badge-list {
+    display: flex;
+    gap: 5px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.popup-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+}
+
+.badge-status {
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+.badge-type {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.badge-featured {
+    background-color: var(--featured-color);
+    color: #000000;
+}
+
+.popup-body {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.popup-desc {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+.popup-info-row {
+    font-size: 0.72rem;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 4px;
+}
+
+.popup-info-row:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.popup-info-label {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.popup-info-value {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.popup-footer {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px 14px 14px;
+}
+
+.popup-btn {
+    flex: 1;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-web {
+    background-color: var(--accent-color);
+    color: #ffffff !important;
+    border-color: var(--accent-color);
+}
+
+.btn-web:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-focus {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.btn-focus:hover {
+    background-color: var(--border-color);
+    color: var(--accent-color);
+}
+
+/* Close button override */
+.leaflet-popup-close-button {
+    color: var(--text-secondary) !important;
+    font-size: 1.1rem !important;
+    padding: 6px 10px 0 0 !important;
+    transition: color 0.2s ease;
+}
+
+.leaflet-popup-close-button:hover {
+    color: var(--text-primary) !important;
+    background: transparent !important;
+}
+
+/* ==========================================================================
+   7. CUSTOM MARKER CLUSTER STYLING (Theming Marker Cluster)
+   ========================================================================== */
+.marker-cluster-small {
+    background-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.marker-cluster-small div {
+    background-color: rgba(30, 64, 175, 0.7) !important;
+    color: #ffffff !important;
+}
+
+.marker-cluster-medium {
+    background-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+.marker-cluster-medium div {
+    background-color: rgba(37, 99, 235, 0.8) !important;
+    color: #ffffff !important;
+}
+
+.marker-cluster-large {
+    background-color: rgba(37, 99, 235, 0.4) !important;
+}
+
+.marker-cluster-large div {
+    background-color: rgba(29, 78, 216, 0.9) !important;
+    color: #ffffff !important;
+}
+
+.marker-cluster div {
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE DESIGN (DESKTOP & MOBILE COMPATIBILITY)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    /* Tablet Portrait */
+    .stats-panel {
+        display: none; /* Sembunyikan stats panel atas agar tidak menumpuk */
+    }
+}
+
+@media (max-width: 768px) {
+    /* Mobile Landscape & Portrait */
+    body, html {
+        overflow-y: auto; /* Izinkan scroll jika diperlukan */
+    }
+    
+    .floating-panel {
+        width: calc(100% - 30px) !important;
+        left: 15px !important;
+        right: 15px !important;
+        position: fixed !important;
+    }
+
+    /* HEADER */
+    .branding-panel {
+        top: 15px !important;
+        height: 60px;
+        padding: 10px 14px !important;
+    }
+
+    .logo-wrapper {
+        width: 34px;
+        height: 34px;
+        font-size: 1.1rem;
+    }
+
+    .title-wrapper h1 {
+        font-size: 1.05rem;
+    }
+
+    .title-wrapper .subtitle {
+        font-size: 0.68rem;
+    }
+
+    /* SEARCH & FILTER */
+    .search-filter-panel {
+        top: auto !important;
+        bottom: 90px !important; /* meletakkan panel di atas footer */
+        max-height: 240px;
+        overflow-y: auto;
+        padding: 12px 14px !important;
+        border-radius: 12px !important;
+    }
+
+    .filter-divider, .filters-section {
+        display: none; /* Sembunyikan filter detail di mobile secara default untuk menghemat layar */
+    }
+
+    /* Kita bisa tambahkan class mobile-expand nantinya */
+    
+    /* LEGENDA */
+    .legend-panel {
+        display: none; /* sembunyikan legenda di mobile agar area peta luas */
+    }
+
+    /* MAP CONTROLS */
+    .leaflet-control-zoom {
+        margin-top: 85px !important;
+        margin-left: 15px !important;
+    }
+    
+    .leaflet-control-scale {
+        display: none !important; /* sembunyikan di mobile */
+    }
+
+    .custom-map-controls {
+        right: 15px !important;
+        top: 85px !important;
+    }
+
+    /* COORDINATES */
+    .coordinates-tracker {
+        display: none; /* sembunyikan koordinat aktif di mobile */
+    }
+
+    /* FOOTER IDENTITY */
+    .identity-panel {
+        bottom: 15px !important;
+        padding: 8px 12px !important;
+        border-radius: 10px !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+    }
+    
+    .bakrie-logo-svg {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .bakrie-text .org-name {
+        font-size: 0.72rem;
+    }
+    
+    .bakrie-text .course-title {
+        font-size: 0.62rem;
+    }
+    
+    .bakrie-text .author-credits {
+        display: none; /* sembunyikan pembuat di mobile */
+    }
+}

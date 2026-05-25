@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Spasial Akademik: Persebaran Universitas di Kota Hangzhou, China</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Dashboard Web GIS Interaktif Persebaran Universitas di Kota Hangzhou, China. Dibuat menggunakan Leaflet.js, OpenStreetMap, dan GeoJSON untuk keperluan presentasi akademik Universitas Bakrie.">
+    <meta name="keywords" content="Web GIS, Hangzhou, Universitas, Zhejiang University, Leaflet.js, Spasial, Peta Interaktif, Universitas Bakrie">
+    <meta name="author" content="Mahasiswa Universitas Bakrie">
+    
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Leaflet MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+    <!-- Loading Animation Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <div class="loading-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h2>HANGZHOU ACADEMIC GIS</h2>
+            <p>Menginisialisasi peta & memproses batas administrasi...</p>
+        </div>
+    </div>
+
+    <!-- Peta Utama Fullscreen -->
+    <div id="map"></div>
+
+    <!-- HEADER / BRANDING PANEL (Floating Kiri Atas) -->
+    <header class="floating-panel branding-panel" id="header-panel">
+        <div class="header-content">
+            <div class="logo-wrapper">
+                <i class="fa-solid fa-earth-asia map-globe-icon"></i>
+            </div>
+            <div class="title-wrapper">
+                <h1>Hangzhou Univ-GIS</h1>
+                <p class="subtitle">Peta Persebaran Universitas Interaktif</p>
+            </div>
+            <button id="theme-toggle" class="theme-btn" title="Ganti Tema (Light/Dark)">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- SEARCH & FILTER PANEL (Floating Kiri Tengah) -->
+    <section class="floating-panel search-filter-panel" id="search-panel">
+        <div class="panel-section">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Cari nama universitas..." autocomplete="off">
+                <button id="clear-search" class="clear-btn" title="Bersihkan Pencarian" style="display: none;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <!-- Autocomplete Results Container -->
+            <div id="search-results" class="autocomplete-list" style="display: none;"></div>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <!-- Filter Options -->
+        <div class="panel-section filters-section">
+            <h3 class="section-title"><i class="fa-solid fa-sliders"></i> Filter Data</h3>
+            
+            <div class="filter-group">
+                <label for="filter-status">Status Institusi</label>
+                <div class="select-wrapper">
+                    <select id="filter-status">
+                        <option value="all">Semua Status (Negeri/Swasta)</option>
+                        <option value="Negeri">Negeri (Public)</option>
+                        <option value="Swasta">Swasta (Private)</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-type">Kategori Akademik</label>
+                <div class="select-wrapper">
+                    <select id="filter-type">
+                        <option value="all">Semua Kategori</option>
+                        <option value="Umum">Umum / Riset</option>
+                        <option value="Teknologi">Teknologi / Sains</option>
+                        <option value="Seni">Seni / Media</option>
+                        <option value="Kedokteran">Kedokteran / Medis</option>
+                        <option value="Vokasi">Vokasi / Politeknik</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                </div>
+            </div>
+
+            <div class="filter-group checkbox-group">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="filter-featured">
+                    <span class="slider"></span>
+                </label>
+                <span class="checkbox-label">Tampilkan Hanya Kampus Unggulan</span>
+            </div>
+            
+            <button id="reset-filters" class="reset-btn" title="Reset Semua Filter">
+                <i class="fa-solid fa-rotate-left"></i> Reset Filter
+            </button>
+        </div>
+    </section>
+
+    <!-- STATISTIK PANEL (Floating Kanan Atas) -->
+    <section class="floating-panel stats-panel" id="stats-panel">
+        <h3 class="panel-title"><i class="fa-solid fa-chart-simple"></i> Statistik Kampus</h3>
+        <div class="stats-grid">
+            <div class="stat-card" id="card-total" title="Total kampus terfilter di dalam wilayah Hangzhou">
+                <div class="stat-icon total-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-total-val">0</span>
+                    <span class="stat-label">Total Kampus</span>
+                </div>
+            </div>
+            <div class="stat-card" id="card-negeri" title="Jumlah kampus negeri terfilter">
+                <div class="stat-icon negeri-icon">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-negeri-val">0</span>
+                    <span class="stat-label">Negeri (Public)</span>
+                </div>
+            </div>
+            <div class="stat-card" id="card-swasta" title="Jumlah kampus swasta terfilter">
+                <div class="stat-icon swasta-icon">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-swasta-val">0</span>
+                    <span class="stat-label">Swasta (Private)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING MAP CONTROLS (Pojok Kanan Tengah) -->
+    <div class="custom-map-controls">
+        <button id="btn-home" class="map-control-btn" title="Fokus Hangzhou (Home Extent)">
+            <i class="fa-solid fa-house"></i>
+        </button>
+        <button id="btn-fullscreen" class="map-control-btn" title="Mode Layar Penuh">
+            <i class="fa-solid fa-expand"></i>
+        </button>
+    </div>
+
+    <!-- LEGENDA PANEL (Floating Kanan Bawah) -->
+    <section class="floating-panel legend-panel collapsed" id="legend-panel">
+        <div class="legend-header" id="legend-toggle">
+            <h3><i class="fa-solid fa-map-pin"></i> Legenda Peta</h3>
+            <i class="fa-solid fa-chevron-up toggle-icon"></i>
+        </div>
+        <div class="legend-content">
+            <div class="legend-item">
+                <span class="legend-symbol symbol-marker"></span>
+                <span class="legend-text">Titik Universitas (Marker Biru)</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-symbol symbol-featured"></span>
+                <span class="legend-text">Kampus Unggulan (Cincin Emas)</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-symbol symbol-boundary"></span>
+                <span class="legend-text">Batas Administrasi Hangzhou</span>
+            </div>
+            <div class="legend-divider"></div>
+            <div class="legend-meta">
+                <p><strong>Sistem Proyeksi:</strong> WGS 84 (EPSG:4326)</p>
+                <p><strong>Sumber Data:</strong> OpenStreetMap & GADM v4.1</p>
+                <p><strong>Wilayah Studi:</strong> Kota Hangzhou, Zhejiang, China</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- IDENTITAS & FOOTER PANEL (Floating Kiri Bawah) -->
+    <footer class="floating-panel identity-panel" id="identity-panel">
+        <div class="bakrie-branding">
+            <!-- Vektor Logo Universitas Bakrie Terpadu yang Tajam -->
+            <svg class="bakrie-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Perisai Kuning Emas -->
+                <path d="M50 10 L85 22 V50 C85 68 70 82 50 90 C30 82 15 68 15 50 V22 Z" fill="#F8B11B" stroke="#0C2540" stroke-width="3"/>
+                <!-- Perisai Dalam Biru Tua -->
+                <path d="M50 16 L78 26 V48 C78 63 66 75 50 82 C34 75 22 63 22 48 V26 Z" fill="#0C2540"/>
+                <!-- Logo Monogram Buku & Pena Vektor -->
+                <path d="M38 48 C38 45 42 42 50 42 C58 42 62 45 62 48 V58 C62 58 50 62 38 58 Z" fill="#FFFFFF"/>
+                <path d="M50 42 V58" stroke="#0C2540" stroke-width="2"/>
+                <polygon points="50,28 55,36 45,36" fill="#F8B11B"/>
+                <rect x="48" y="36" width="4" height="15" fill="#F8B11B"/>
+            </svg>
+            <div class="bakrie-text">
+                <span class="org-name">UNIVERSITAS BAKRIE</span>
+                <span class="course-title">UTS Kapita Selekta Web GIS</span>
+                <span class="author-credits">Dibuat oleh: Aliyatus Syifa</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIVE COORDINATES PANEL (Floating Kiri Bawah, di atas Footer) -->
+    <div class="coordinates-tracker" id="coords-display">
+        <i class="fa-solid fa-crosshairs"></i> Lat: 30.2741 | Lng: 120.1551
+    </div>
+
+    <!-- Leaflet.js -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Leaflet MarkerCluster js -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    
+    <!-- Spatial Data scripts (CORS-free Offline Access) -->
+    <script src="hangzhou_geojson.js"></script>
+    <script src="univ_hangzhou_geojson.js"></script>
+
+    <!-- Custom Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
